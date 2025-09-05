@@ -1,6 +1,4 @@
 //UnityEngine
-using Unity.Cinemachine;
-using UnityEditor.Overlays;
 using UnityEngine;
 
 namespace RunGame
@@ -52,10 +50,10 @@ namespace RunGame
             if (IsGameOver) return;
             if (!IsGameStart) return;
 
-            //°ÔÀÓ ¼Óµµ¸¦ speedUpScore ¸¶´Ù 1 ¾¿ Áõ°¡ ½ÃÅ´
+            //ê²Œì„ ì†ë„ë¥¼ speedUpScore ë§ˆë‹¤ 1 ì”© ì¦ê°€ ì‹œí‚´
             GameSpeed = originGameSpeed + (int)(Score / speedUpScore);
 
-            //1ÃÊ¿¡ socrePerSecond ¸¸Å­ Á¡¼ö¸¦ Áõ°¡½ÃÅ´
+            //1ì´ˆì— socrePerSecond ë§Œí¼ ì ìˆ˜ë¥¼ ì¦ê°€ì‹œí‚´
             AddScore(scorePerSecond * Time.deltaTime);
 
             if(Score > JsonManager.Instance.gameData.BestScore)
@@ -65,7 +63,7 @@ namespace RunGame
         }
         #endregion
 
-        //°ÔÀÓ µ¥ÀÌÅÍ ºÒ·¯¿Í ÇÒ´ç
+        //ê²Œì„ ë°ì´í„° ë¶ˆëŸ¬ì™€ í• ë‹¹
         private void SetGameData(SaveData data)
         {
             BestScore = data.BestScore;
@@ -84,7 +82,7 @@ namespace RunGame
             Coin += coin;
         }
 
-        //°ÔÀÓ ¼Óµµ Áõ°¡
+        //ê²Œì„ ì†ë„ ì¦ê°€
         public void AddSpeed(int speed)
         {
             GameSpeed += speed;
@@ -96,7 +94,7 @@ namespace RunGame
             GameSpeed = 0;
         }
 
-        //°ÔÀÓ »óÅÂ¸¦ °ÔÀÓ¿À¹ö ÀÌÀüÀ¸·Î ¼ÂÆÃ
+        //ê²Œì„ ìƒíƒœë¥¼ ê²Œì„ì˜¤ë²„ ì´ì „ìœ¼ë¡œ ì…‹íŒ…
         public void RestartGame()
         {
             GameSpeed = originGameSpeed;
@@ -109,7 +107,7 @@ namespace RunGame
             GameSpeed = originGameSpeed;
         }
 
-        //°ÔÀÓ °á°ú °è»ê ¹× ÀúÀå
+        //ê²Œì„ ê²°ê³¼ ê³„ì‚° ë° ì €ì¥
         public void CalculationGameResult()
         {
             TotalCoin += Coin;
@@ -128,4 +126,5 @@ namespace RunGame
         }
     }
 }
+
 
